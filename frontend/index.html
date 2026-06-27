@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="theme-color" content="#0f6e56"/>
+  <title>Swasthya Setu — स्वास्थ्य सेतु</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="page-wrap">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <div>
+          <div class="nav-title">Swasthya <span>Setu</span></div>
+          <div class="nav-sub">स्वास्थ्य सेतु — Health Bridge</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="pages/voice.html" class="nav-link">Voice</a>
+        <a href="pages/document.html" class="nav-link">Document</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <div style="text-align:center; padding: 2rem 0 1.75rem;">
+        <div style="display:inline-flex; align-items:center; gap:8px; background:var(--primary-pale); color:var(--primary); font-size:12px; font-weight:500; padding:5px 14px; border-radius:99px; margin-bottom:1rem;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v8M8 12h8"/></svg>
+          Powered by Sarvam AI — Built for Bharat
+        </div>
+        <h1 style="font-size:clamp(1.5rem, 5vw, 2rem); font-weight:700; color:var(--text-primary); line-height:1.3; margin-bottom:0.875rem;">
+          Healthcare in <span style="color:var(--primary);">your language</span><br/>for every Indian
+        </h1>
+        <p style="font-size:14px; color:var(--text-secondary); max-width:480px; margin:0 auto 1.5rem; line-height:1.7; padding:0 0.5rem;">
+          Speak symptoms in Hindi, Marathi, Tamil or any Indian language. Understand your prescriptions. Get clear health guidance — no English required.
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:0 0.5rem;">
+          <a href="pages/voice.html" class="btn btn-primary btn-lg" style="flex:1; max-width:220px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            Voice Symptom Check
+          </a>
+          <a href="pages/document.html" class="btn btn-outline btn-lg" style="flex:1; max-width:220px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Analyze Prescription
+          </a>
+        </div>
+      </div>
+
+      <!-- Mode Cards -->
+      <div class="two-col" style="margin-bottom:1.75rem;">
+
+        <a href="pages/voice.html" class="card" style="cursor:pointer; display:block; transition:box-shadow 0.2s, transform 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+          <div style="width:44px; height:44px; background:var(--primary-pale); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; margin-bottom:0.875rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <h2 style="font-size:15px; font-weight:600; margin-bottom:6px;">Voice Symptom Assistant</h2>
+          <p style="font-size:13px; color:var(--text-secondary); line-height:1.6; margin-bottom:0.875rem;">Speak your symptoms in any Indian language. Get triage guidance and next steps spoken back in your language.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <span class="badge badge-info" style="font-size:11px;">Saaras STT</span>
+            <span class="badge badge-info" style="font-size:11px;">sarvam-m</span>
+            <span class="badge badge-info" style="font-size:11px;">Bulbul TTS</span>
+            <span class="badge badge-muted" style="font-size:11px;">10+ languages</span>
+          </div>
+        </a>
+
+        <a href="pages/document.html" class="card" style="cursor:pointer; display:block; transition:box-shadow 0.2s, transform 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+          <div style="width:44px; height:44px; background:var(--accent-pale); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; margin-bottom:0.875rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h2 style="font-size:15px; font-weight:600; margin-bottom:6px;">Medical Document Analyzer</h2>
+          <p style="font-size:13px; color:var(--text-secondary); line-height:1.6; margin-bottom:0.875rem;">Upload a prescription or discharge summary. Get a plain-language breakdown of every medicine and instruction.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <span class="badge badge-info" style="font-size:11px;">Mistral OCR</span>
+            <span class="badge badge-info" style="font-size:11px;">sarvam-m</span>
+            <span class="badge badge-info" style="font-size:11px;">Mayura</span>
+            <span class="badge badge-muted" style="font-size:11px;">OCR + Translation</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- How it works -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <h2 style="font-size:15px; font-weight:600; margin-bottom:1.1rem; color:var(--text-primary);">How it works</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:1rem;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="font-size:1.25rem;">🎙️</div>
+            <div style="font-size:13px; font-weight:600;">Speak or Upload</div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">Describe symptoms by voice or upload a prescription image</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="font-size:1.25rem;">🔍</div>
+            <div style="font-size:13px; font-weight:600;">AI Analysis</div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">Sarvam AI transcribes, understands and analyzes in real time</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="font-size:1.25rem;">🗣️</div>
+            <div style="font-size:13px; font-weight:600;">Get Guidance</div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">Receive triage results or prescription explanation in your language</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="font-size:1.25rem;">🔊</div>
+            <div style="font-size:13px; font-weight:600;">Listen Back</div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">All responses read aloud — accessible for low-literacy users</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 style="font-size:15px; font-weight:600; margin-bottom:2px;">Medical FAQ — Ask anything</h2>
+            <p style="font-size:12px; color:var(--text-muted);">Semantic search · Answered in your language</p>
+          </div>
+          <select id="faq-lang-select" style="padding:7px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-md); font-size:13px; font-family:var(--font); background:var(--bg-card); color:var(--text-primary); outline:none; -webkit-appearance:none; background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E\"); background-repeat:no-repeat; background-position:right 10px center; padding-right:32px;">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">Hindi — हिंदी</option>
+            <option value="mr-IN">Marathi — मराठी</option>
+            <option value="ta-IN">Tamil — தமிழ்</option>
+            <option value="te-IN">Telugu — తెలుగు</option>
+            <option value="kn-IN">Kannada — ಕನ್ನಡ</option>
+            <option value="gu-IN">Gujarati — ગુજરાતી</option>
+            <option value="bn-IN">Bengali — বাংলা</option>
+          </select>
+        </div>
+
+        <!-- Search input -->
+        <div style="display:flex; gap:8px; margin-bottom:0.875rem;">
+          <input type="text" id="faq-input" placeholder="e.g. Diabetes symptoms / मधुमेह के लक्षण" style="flex:1;"/>
+          <button class="btn btn-primary" id="faq-search-btn" style="white-space:nowrap; padding:10px 14px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="desktop-only">Search</span>
+          </button>
+        </div>
+
+        <!-- Quick suggestions -->
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:0.875rem;">
+          <span onclick="setFaqQuery('Symptoms of diabetes')" style="font-size:12px; padding:5px 12px; border-radius:99px; background:var(--bg); border:1px solid var(--border); cursor:pointer; color:var(--text-secondary); touch-action:manipulation;">🩸 Diabetes</span>
+          <span onclick="setFaqQuery('How to control blood pressure')" style="font-size:12px; padding:5px 12px; border-radius:99px; background:var(--bg); border:1px solid var(--border); cursor:pointer; color:var(--text-secondary); touch-action:manipulation;">❤️ Blood pressure</span>
+          <span onclick="setFaqQuery('What to do during fever')" style="font-size:12px; padding:5px 12px; border-radius:99px; background:var(--bg); border:1px solid var(--border); cursor:pointer; color:var(--text-secondary); touch-action:manipulation;">🌡️ Fever</span>
+          <span onclick="setFaqQuery('Heart attack warning signs')" style="font-size:12px; padding:5px 12px; border-radius:99px; background:var(--bg); border:1px solid var(--border); cursor:pointer; color:var(--text-secondary); touch-action:manipulation;">⚡ Heart attack</span>
+          <span onclick="setFaqQuery('Baby vaccination schedule')" style="font-size:12px; padding:5px 12px; border-radius:99px; background:var(--bg); border:1px solid var(--border); cursor:pointer; color:var(--text-secondary); touch-action:manipulation;">💉 Vaccination</span>
+        </div>
+
+        <!-- Status -->
+        <div id="faq-status" style="display:none; font-size:13px; color:var(--accent); align-items:center; gap:8px; margin-bottom:10px;">
+          <div style="width:14px; height:14px; border-radius:50%; border:2px solid rgba(24,95,165,0.3); border-top-color:var(--accent); animation:spin 0.7s linear infinite; flex-shrink:0;"></div>
+          Searching...
+        </div>
+
+        <!-- Answer -->
+        <div id="faq-result" style="display:none; flex-direction:column; gap:10px;">
+          <div style="background:var(--primary-pale); border-left:3px solid var(--primary); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:12px 14px;">
+            <div style="font-size:11px; font-weight:600; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Answer</div>
+            <p id="faq-answer" style="font-size:14px; color:var(--text-primary); line-height:1.7; margin:0;"></p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div id="faq-sources" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            <button id="faq-speak-btn" class="btn btn-primary" style="padding:6px 14px; font-size:12px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Listen
+            </button>
+          </div>
+          <audio id="faq-audio" controls style="width:100%; height:36px; display:none;"></audio>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer-box" style="margin-bottom:1rem;">
+        <strong>Disclaimer:</strong> Swasthya Setu is a triage and information tool only. It does not diagnose, prescribe, or replace professional medical advice. Always consult a qualified doctor for medical decisions.
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    Swasthya Setu — Built with Sarvam AI APIs &nbsp;·&nbsp; For educational purposes only
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>

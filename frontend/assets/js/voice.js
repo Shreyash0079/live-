@@ -79,19 +79,22 @@ micBtn.addEventListener("click", async () => {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     clearMicError();
     audioChunks = [];
-    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder = new MediaRecorder(stream, {
+        mimeType: MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+            ? "audio/webm;codecs=opus"
+            : "audio/webm"
+    });
 
     mediaRecorder.ondataavailable = e => {
       if (e.data.size > 0) audioChunks.push(e.data);
     };
 
     mediaRecorder.onstop = () => {
-      audioBlob = new Blob(audioChunks, { type: "audio/wav" });
+      audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
       const url = URL.createObjectURL(audioBlob);
       const preview = document.getElementById("audio-preview");
       if (preview) preview.src = url;
       showElement("audio-preview-card");
-      // Auto-analyze immediately — no manual button needed
       analyzeAudio();
     };
 
@@ -163,8 +166,9 @@ async function analyzeAudio() {
   if (!audioBlob) return;
 
   const langCode = document.getElementById("language-select").value;
+  const ext = audioBlob.type.includes("webm") ? "recording.webm" : "recording.wav";
   const formData = new FormData();
-  formData.append("audio", audioBlob, "recording.wav");
+  formData.append("audio", audioBlob, ext);
   formData.append("language_code", langCode);
 
   micBtn.disabled = true;
@@ -339,7 +343,8 @@ async function sendFollowup(questionText, audioBlob = null) {
 
   const formData = new FormData();
   if (audioBlob) {
-    formData.append("question_audio", audioBlob, "followup.wav");
+    const ext = audioBlob.type.includes("webm") ? "followup.webm" : "followup.wav";
+    formData.append("question_audio", audioBlob, ext);
     formData.append("question_text", "");
   } else {
     formData.append("question_text", questionText);
@@ -412,14 +417,18 @@ if (followupMicBtn) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       followupChunks = [];
-      followupRecorder = new MediaRecorder(stream);
+      followupRecorder = new MediaRecorder(stream, {
+        mimeType: MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : "audio/webm"
+      });
 
       followupRecorder.ondataavailable = e => {
         if (e.data.size > 0) followupChunks.push(e.data);
       };
 
       followupRecorder.onstop = () => {
-        const blob = new Blob(followupChunks, { type: "audio/wav" });
+        const blob = new Blob(followupChunks, { type: followupRecorder.mimeType || "audio/webm" });
         stream.getTracks().forEach(t => t.stop());
         sendFollowup("", blob);
       };

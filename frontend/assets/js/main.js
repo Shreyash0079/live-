@@ -226,7 +226,11 @@ faqMicBtn?.addEventListener("click", async () => {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     faqAudioChunks = [];
-    faqRecorder = new MediaRecorder(stream);
+    faqRecorder = new MediaRecorder(stream, {
+      mimeType: MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : "audio/webm"
+    });
 
     faqRecorder.ondataavailable = e => {
       if (e.data.size > 0) faqAudioChunks.push(e.data);

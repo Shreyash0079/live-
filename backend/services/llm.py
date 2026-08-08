@@ -19,7 +19,7 @@ def chat_completion(messages: list, reasoning: str = "low", max_tokens: int = 40
     if reasoning != "none":
         payload["reasoning_effort"] = reasoning
 
-    response = requests.post(url, headers=headers, json=payload)
+    response = requests.post(url, headers=headers, json=payload, timeout=60)
     if not response.ok:
         raise Exception(f"LLM Error {response.status_code}: {response.text}")
 

@@ -16,7 +16,7 @@ def speech_to_text(audio_bytes: bytes, language_code: str = "unknown") -> dict:
     if language_code and language_code != "unknown":
         data["language_code"] = language_code
 
-    response = requests.post(url, headers=headers, files=files, data=data)
+    response = requests.post(url, headers=headers, files=files, data=data, timeout=30)
     if not response.ok:
         raise Exception(f"STT Error {response.status_code}: {response.text}")
     text = response.text.strip()
@@ -110,7 +110,7 @@ def text_to_speech(text: str, language_code: str = "hi-IN", speaker: str = "auto
             "pace": 0.9,
         }
         response = requests.post(
-            url, headers={**headers, "Content-Type": "application/json"}, json=payload
+            url, headers={**headers, "Content-Type": "application/json"}, json=payload, timeout=30
         )
         if not response.ok:
             raise Exception(f"TTS Error {response.status_code}: {response.text}")
@@ -150,7 +150,8 @@ def translate_text(text: str, source_language: str = "en-IN", target_language: s
         response = requests.post(
             url,
             headers={**headers, "Content-Type": "application/json"},
-            json=payload
+            json=payload,
+            timeout=30
         )
         if not response.ok:
             raise Exception(f"Translation Error {response.status_code}: {response.text}")
@@ -200,20 +201,23 @@ def extract_text_from_image(image_bytes: bytes, filename: str = "document.jpg") 
                 "https://api.mistral.ai/v1/files",
                 headers={"Authorization": f"Bearer {MISTRAL_API_KEY}"},
                 files={"file": (filename, image_bytes, "application/pdf")},
-                data={"purpose": "ocr"}
+                data={"purpose": "ocr"},
+                timeout=60
             )
             if not upload_response.ok:
                 raise Exception(f"Upload failed: {upload_response.text}")
             file_id = upload_response.json()["id"]
             url_response = req.get(
                 f"https://api.mistral.ai/v1/files/{file_id}/url",
-                headers={"Authorization": f"Bearer {MISTRAL_API_KEY}"}
+                headers={"Authorization": f"Bearer {MISTRAL_API_KEY}"},
+                timeout=30
             )
             signed_url = url_response.json()["url"]
             ocr_response = req.post(
                 "https://api.mistral.ai/v1/ocr",
                 headers={"Authorization": f"Bearer {MISTRAL_API_KEY}", "Content-Type": "application/json"},
-                json={"model": "mistral-ocr-latest", "document": {"type": "document_url", "document_url": signed_url}}
+                json={"model": "mistral-ocr-latest", "document": {"type": "document_url", "document_url": signed_url}},
+                timeout=60
             )
         else:
             import requests as req
@@ -223,7 +227,8 @@ def extract_text_from_image(image_bytes: bytes, filename: str = "document.jpg") 
                 json={
                     "model": "mistral-ocr-latest",
                     "document": {"type": "image_url", "image_url": f"data:{mime_type};base64,{image_b64}"}
-                }
+                },
+                timeout=60
             )
 
         print("Mistral OCR status:", ocr_response.status_code)
@@ -264,7 +269,7 @@ def detect_language(text: str) -> str:
     url = f"{SARVAM_BASE_URL}/text-language-identification"
     payload = {"input": text}
     response = requests.post(
-        url, headers={**headers, "Content-Type": "application/json"}, json=payload
+        url, headers={**headers, "Content-Type": "application/json"}, json=payload, timeout=15
     )
     if not response.ok:
         return "en-IN"

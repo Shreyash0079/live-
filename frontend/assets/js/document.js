@@ -302,12 +302,16 @@ docFollowupMic.addEventListener("click", async () => {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     docFollowupChunks = [];
-    docFollowupRecorder = new MediaRecorder(stream);
+    docFollowupRecorder = new MediaRecorder(stream, {
+      mimeType: MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : "audio/webm"
+    });
     docFollowupRecorder.ondataavailable = e => {
       if (e.data.size > 0) docFollowupChunks.push(e.data);
     };
     docFollowupRecorder.onstop = () => {
-      const blob = new Blob(docFollowupChunks, { type: "audio/wav" });
+      const blob = new Blob(docFollowupChunks, { type: docFollowupRecorder.mimeType || "audio/webm" });
       sendDocFollowupAudio(blob);
     };
     docFollowupRecorder.start();
